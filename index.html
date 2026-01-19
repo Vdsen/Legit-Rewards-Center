@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Totally Normal Website</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            cursor: url('https://cur.cursors-4u.net/symbols/sym-1/sym49.cur'), auto;
+            overflow-x: hidden;
+            user-select: none;
+        }
+        .rainbow-text {
+            animation: rainbow 1s infinite;
+        }
+        @keyframes rainbow {
+            0% { color: red; } 25% { color: yellow; } 50% { color: green; } 75% { color: blue; } 100% { color: red; }
+        }
+        #runaway-btn {
+            transition: all 0.1s ease;
+            position: absolute;
+            z-index: 10;
+        }
+        .popup {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 100;
+        }
+        #volume-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 25px;
+            height: 25px;
+            background: #ef4444;
+            cursor: pointer;
+            border-radius: 50%;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen flex flex-col items-center justify-center p-4 font-sans">
+
+    <!-- The Infinite Newsletter -->
+    <div id="newsletter" class="popup bg-white p-8 rounded-lg shadow-2xl border-4 border-blue-600 max-w-sm text-center block">
+        <h2 class="text-2xl font-bold mb-4">JOIN OUR NEWSLETTER!</h2>
+        <p class="mb-4 text-sm text-gray-600">Get 0% off your next purchase by entering your email address below.</p>
+        <input type="email" placeholder="not-a-scam@legit.com" class="w-full border p-2 mb-4 rounded">
+        <button onclick="closeNewsletter()" class="bg-blue-600 text-white px-6 py-2 rounded w-full hover:bg-blue-700">SUBMIT</button>
+        <p class="mt-2 text-[10px] text-gray-400">By clicking submit, you agree to receive 400 emails per day and give us your firstborn child.</p>
+    </div>
+
+    <!-- Impossible Verification -->
+    <div id="captcha-box" class="fixed top-10 right-10 bg-white p-4 border-2 border-gray-300 shadow-lg rounded-md z-40 hidden">
+        <p class="text-xs font-bold mb-2 uppercase">Security Verification</p>
+        <div class="bg-gray-100 p-2 text-[10px] italic mb-2 select-none" id="captcha-text">
+            S-k-j-8-2-@-L-p-Q-X-9-!-z
+        </div>
+        <input type="text" id="captcha-input" placeholder="Type the text" class="text-xs border w-full p-1 mb-2">
+        <button onclick="verifyCaptcha()" class="bg-green-600 text-white text-xs px-2 py-1 rounded w-full">VERIFY HUMAN</button>
+    </div>
+
+    <div class="text-center max-w-2xl">
+        <h1 class="text-4xl font-black mb-4 rainbow-text">FREE DOWNLOAD AREA</h1>
+        
+        <div class="bg-white p-8 rounded-2xl shadow-xl border-2 border-gray-200 relative overflow-hidden">
+            <p class="text-lg mb-6">Click the button to download <span class="font-bold">Ultra_Fast_Speed.exe</span></p>
+            
+            <div class="h-48 relative flex items-center justify-center">
+                <button id="runaway-btn" class="bg-blue-600 text-white font-bold py-4 px-10 rounded shadow-lg border-b-4 border-blue-900 active:border-b-0">
+                    DOWNLOAD NOW
+                </button>
+            </div>
+
+            <!-- Fake Content -->
+            <div class="mt-8 space-y-4 text-left border-t pt-4">
+                <div class="flex items-center justify-between">
+                    <label class="text-sm">Volume Level (Required):</label>
+                    <input type="range" id="volume-slider" class="w-1/2">
+                </div>
+                <div class="flex items-center space-x-2">
+                    <input type="checkbox" id="terms" class="h-4 w-4">
+                    <label for="terms" class="text-xs">I agree to the 4,000 page Terms of Service.</label>
+                </div>
+            </div>
+        </div>
+
+        <div id="progress-container" class="w-full mt-6 bg-gray-200 rounded-full h-6 hidden">
+            <div id="progress-bar" class="bg-green-500 h-6 rounded-full text-[10px] flex items-center justify-center text-white transition-all duration-300" style="width: 0%">
+                Initializing...
+            </div>
+        </div>
+
+        <p id="status" class="mt-4 text-gray-500 italic"></p>
+    </div>
+
+    <script>
+        const btn = document.getElementById('runaway-btn');
+        const newsletter = document.getElementById('newsletter');
+        const volume = document.getElementById('volume-slider');
+        const progressBar = document.getElementById('progress-bar');
+        const progressContainer = document.getElementById('progress-container');
+        const status = document.getElementById('status');
+        const captcha = document.getElementById('captcha-box');
+
+        // 1. The Newsletter that won't die
+        function closeNewsletter() {
+            newsletter.style.display = 'none';
+            status.innerText = "Thanks! Now please solve the captcha in the top right.";
+            captcha.classList.remove('hidden');
+            
+            // Re-open it in 10 seconds anyway
+            setTimeout(() => {
+                newsletter.style.display = 'block';
+            }, 10000);
+        }
+
+        // 2. The Runaway Button
+        btn.addEventListener('mouseover', () => {
+            const x = Math.random() * (window.innerWidth - btn.clientWidth);
+            const y = Math.random() * (window.innerHeight - btn.clientHeight);
+            btn.style.left = `${x}px`;
+            btn.style.top = `${y}px`;
+        });
+
+        // 3. The Slippery Volume Slider
+        volume.addEventListener('input', () => {
+            if (Math.random() > 0.7) {
+                setTimeout(() => {
+                    volume.value = Math.random() * 100;
+                }, 100);
+            }
+        });
+
+        // 4. Fake Captcha Logic
+        function verifyCaptcha() {
+            const input = document.getElementById('captcha-input');
+            const feedback = ["Wrong.", "Are you a robot?", "Try again.", "Nope.", "Typo?"];
+            input.value = "";
+            alert(feedback[Math.floor(Math.random() * feedback.length)]);
+            // Change the captcha text every time
+            document.getElementById('captcha-text').innerText = Math.random().toString(36).substring(2, 15);
+        }
+
+        // 5. Fake Download Progress
+        btn.addEventListener('click', () => {
+            progressContainer.classList.remove('hidden');
+            let width = 0;
+            const interval = setInterval(() => {
+                if (width >= 99) {
+                    clearInterval(interval);
+                    status.innerText = "Error: Your internet is too slow for such a fast file.";
+                } else {
+                    width += (Math.random() * 0.5);
+                    if (width > 99) width = 99;
+                    progressBar.style.width = width + '%';
+                    progressBar.innerText = `${Math.floor(width)}% Complete`;
+                }
+            }, 200);
+        });
+
+        // 6. Right-click is "forbidden"
+        document.addEventListener('contextmenu', (e) => {
+            e.preventDefault();
+            status.innerText = "Right-clicking is strictly prohibited for security reasons.";
+        });
+
+        // 7. Random Alert
+        setInterval(() => {
+            if(Math.random() > 0.95) {
+                alert("Your session will expire in 10 seconds. Please move your mouse in a circle to keep it active.");
+            }
+        }, 30000);
+
+    </script>
+</body>
+</html>
+
+              
